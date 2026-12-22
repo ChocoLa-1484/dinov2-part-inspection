@@ -1,0 +1,20 @@
+# Python 環境與快取
+.venv/
+__pycache__/
+*.pyc
+
+# 資料集與特徵資料庫（約 7 GB，依 README 下載與建立）
+data/
+
+# 實驗特徵快取（重跑實驗時自動產生）
+outputs/experiments/**/*.npy
+
+# 報告與繳交文件（不是程式執行需要的）
+report/
+*.pdf
+*.docx
+*.zip
+*_期末專題/
+
+# 現場 Demo 用的圖片與資料庫備份
+demo_images/

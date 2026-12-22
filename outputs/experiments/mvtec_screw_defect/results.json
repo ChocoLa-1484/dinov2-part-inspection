@@ -1,0 +1,254 @@
+{
+  "db": "mvtec_screw_defect",
+  "n_images": 160,
+  "classes": [
+    "good",
+    "manipulated_front",
+    "scratch_head",
+    "scratch_neck",
+    "thread_side",
+    "thread_top"
+  ],
+  "n_pool": 112,
+  "n_test": 48,
+  "args": {
+    "db": "mvtec_screw_defect",
+    "shots": [
+      1,
+      5,
+      10,
+      0
+    ],
+    "seeds": 5,
+    "classifiers": [
+      "linear",
+      "knn"
+    ],
+    "resnet": [
+      "imagenet",
+      "scratch"
+    ],
+    "resnet_epochs": 10,
+    "resnet_min_steps": 200,
+    "resnet_batch": 128,
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "cluster_max": 10000,
+    "tsne_max": 3000,
+    "skip": []
+  },
+  "split": "每類分層隨機抽 30% 為測試集，每個種子重新抽（5 次）；檢索與分群使用種子 0 的切分",
+  "fewshot": [
+    {
+      "method": "DINOv2 [CLS] + Linear",
+      "shots": "1",
+      "mean": 0.17083333333333334,
+      "std": 0.09009061796016521,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 [CLS] + Linear",
+      "shots": "5",
+      "mean": 0.3791666666666667,
+      "std": 0.06319062870042962,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 [CLS] + Linear",
+      "shots": "10",
+      "mean": 0.5791666666666667,
+      "std": 0.07126096406869617,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 [CLS] + Linear",
+      "shots": "all",
+      "mean": 0.675,
+      "std": 0.07597742720337698,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 [CLS] + k-NN",
+      "shots": "1",
+      "mean": 0.1875,
+      "std": 0.08838834764831845,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 [CLS] + k-NN",
+      "shots": "5",
+      "mean": 0.25833333333333336,
+      "std": 0.043200919486099415,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 [CLS] + k-NN",
+      "shots": "10",
+      "mean": 0.3708333333333333,
+      "std": 0.0681476134741505,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 [CLS] + k-NN",
+      "shots": "all",
+      "mean": 0.475,
+      "std": 0.022821773229381913,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 defect-region + Linear",
+      "shots": "1",
+      "mean": 0.6541666666666667,
+      "std": 0.08912187348419769,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 defect-region + Linear",
+      "shots": "5",
+      "mean": 0.7958333333333333,
+      "std": 0.03423265984407286,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 defect-region + Linear",
+      "shots": "10",
+      "mean": 0.8583333333333332,
+      "std": 0.06814761347415053,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 defect-region + Linear",
+      "shots": "all",
+      "mean": 0.8791666666666667,
+      "std": 0.017430417219459933,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 defect-region + k-NN",
+      "shots": "1",
+      "mean": 0.6541666666666667,
+      "std": 0.09501461875826149,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 defect-region + k-NN",
+      "shots": "5",
+      "mean": 0.7375,
+      "std": 0.08789592962387077,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 defect-region + k-NN",
+      "shots": "10",
+      "mean": 0.8166666666666667,
+      "std": 0.0518745816582864,
+      "count": 5
+    },
+    {
+      "method": "DINOv2 defect-region + k-NN",
+      "shots": "all",
+      "mean": 0.7916666666666667,
+      "std": 0.0607390822379719,
+      "count": 5
+    },
+    {
+      "method": "ResNet-18 (ImageNet fine-tune)",
+      "shots": "1",
+      "mean": 0.4833333333333333,
+      "std": 0.06972166887783961,
+      "count": 5
+    },
+    {
+      "method": "ResNet-18 (ImageNet fine-tune)",
+      "shots": "5",
+      "mean": 0.5416666666666667,
+      "std": 0.06588078458684124,
+      "count": 5
+    },
+    {
+      "method": "ResNet-18 (ImageNet fine-tune)",
+      "shots": "10",
+      "mean": 0.7208333333333334,
+      "std": 0.06846531968814573,
+      "count": 5
+    },
+    {
+      "method": "ResNet-18 (ImageNet fine-tune)",
+      "shots": "all",
+      "mean": 0.8041666666666666,
+      "std": 0.07878196000495429,
+      "count": 5
+    },
+    {
+      "method": "ResNet-18 (scratch)",
+      "shots": "1",
+      "mean": 0.4833333333333334,
+      "std": 0.030900827029565273,
+      "count": 5
+    },
+    {
+      "method": "ResNet-18 (scratch)",
+      "shots": "5",
+      "mean": 0.55,
+      "std": 0.0406116431033707,
+      "count": 5
+    },
+    {
+      "method": "ResNet-18 (scratch)",
+      "shots": "10",
+      "mean": 0.6208333333333333,
+      "std": 0.045165590393080886,
+      "count": 5
+    },
+    {
+      "method": "ResNet-18 (scratch)",
+      "shots": "all",
+      "mean": 0.7125,
+      "std": 0.05392574627310325,
+      "count": 5
+    }
+  ],
+  "retrieval": [
+    {
+      "features": "DINOv2 defect-region",
+      "P@1": 0.875,
+      "P@5": 0.775,
+      "P@10": 0.6729166666666667
+    },
+    {
+      "features": "DINOv2 [CLS]",
+      "P@1": 0.4375,
+      "P@5": 0.2833333333333333,
+      "P@10": 0.22083333333333333
+    },
+    {
+      "features": "ResNet-18 (ImageNet)",
+      "P@1": 0.4375,
+      "P@5": 0.2916666666666667,
+      "P@10": 0.22708333333333333
+    }
+  ],
+  "clustering": [
+    {
+      "features": "DINOv2 defect-region",
+      "NMI": 0.6781690600254456,
+      "ARI": 0.5658625749385979,
+      "Purity": 0.775
+    },
+    {
+      "features": "DINOv2 [CLS]",
+      "NMI": 0.029529005060108207,
+      "ARI": -0.014926660869190094,
+      "Purity": 0.2625
+    },
+    {
+      "features": "ResNet-18 (ImageNet)",
+      "NMI": 0.02206237372230731,
+      "ARI": -0.018083053832578296,
+      "Purity": 0.2625
+    }
+  ]
+}

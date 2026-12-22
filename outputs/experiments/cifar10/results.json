@@ -1,0 +1,190 @@
+{
+  "db": "cifar10",
+  "n_images": 60000,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "n_pool": 50000,
+  "n_test": 10000,
+  "args": {
+    "db": "cifar10",
+    "shots": [
+      1,
+      5,
+      10,
+      0
+    ],
+    "seeds": 3,
+    "classifiers": [
+      "linear",
+      "knn"
+    ],
+    "resnet": [
+      "imagenet",
+      "scratch"
+    ],
+    "resnet_epochs": 10,
+    "resnet_min_steps": 200,
+    "resnet_batch": 128,
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "cluster_max": 10000,
+    "tsne_max": 3000,
+    "skip": []
+  },
+  "split": "資料集官方 train/test 切分",
+  "fewshot": [
+    {
+      "method": "DINOv2 + Linear",
+      "shots": "1",
+      "mean": 0.7207333333333334,
+      "std": 0.02676384376978262,
+      "count": 3
+    },
+    {
+      "method": "DINOv2 + Linear",
+      "shots": "5",
+      "mean": 0.8874333333333334,
+      "std": 0.007938723658960098,
+      "count": 3
+    },
+    {
+      "method": "DINOv2 + Linear",
+      "shots": "10",
+      "mean": 0.9288333333333334,
+      "std": 0.0021939310229206086,
+      "count": 3
+    },
+    {
+      "method": "DINOv2 + Linear",
+      "shots": "all",
+      "mean": 0.9761,
+      "std": 0.0,
+      "count": 1
+    },
+    {
+      "method": "DINOv2 + k-NN",
+      "shots": "1",
+      "mean": 0.7256666666666667,
+      "std": 0.027817320743258763,
+      "count": 3
+    },
+    {
+      "method": "DINOv2 + k-NN",
+      "shots": "5",
+      "mean": 0.8764666666666666,
+      "std": 0.014479065347367315,
+      "count": 3
+    },
+    {
+      "method": "DINOv2 + k-NN",
+      "shots": "10",
+      "mean": 0.9063333333333333,
+      "std": 0.006132971003790346,
+      "count": 3
+    },
+    {
+      "method": "DINOv2 + k-NN",
+      "shots": "all",
+      "mean": 0.9749,
+      "std": 0.0,
+      "count": 1
+    },
+    {
+      "method": "ResNet-18 (ImageNet fine-tune)",
+      "shots": "1",
+      "mean": 0.3106666666666667,
+      "std": 0.01498543737544332,
+      "count": 3
+    },
+    {
+      "method": "ResNet-18 (ImageNet fine-tune)",
+      "shots": "5",
+      "mean": 0.5226000000000001,
+      "std": 0.03801618076556348,
+      "count": 3
+    },
+    {
+      "method": "ResNet-18 (ImageNet fine-tune)",
+      "shots": "10",
+      "mean": 0.6015333333333334,
+      "std": 0.011664190213355295,
+      "count": 3
+    },
+    {
+      "method": "ResNet-18 (ImageNet fine-tune)",
+      "shots": "all",
+      "mean": 0.9644,
+      "std": 0.0,
+      "count": 1
+    },
+    {
+      "method": "ResNet-18 (scratch)",
+      "shots": "1",
+      "mean": 0.17636666666666667,
+      "std": 0.018246734867732723,
+      "count": 3
+    },
+    {
+      "method": "ResNet-18 (scratch)",
+      "shots": "5",
+      "mean": 0.21243333333333334,
+      "std": 0.004735328218121022,
+      "count": 3
+    },
+    {
+      "method": "ResNet-18 (scratch)",
+      "shots": "10",
+      "mean": 0.2493,
+      "std": 0.002357965224510333,
+      "count": 3
+    },
+    {
+      "method": "ResNet-18 (scratch)",
+      "shots": "all",
+      "mean": 0.8956,
+      "std": 0.0,
+      "count": 1
+    }
+  ],
+  "retrieval": [
+    {
+      "features": "DINOv2",
+      "P@1": 0.9681,
+      "P@5": 0.95918,
+      "P@10": 0.95392
+    },
+    {
+      "features": "ResNet-18 (ImageNet)",
+      "P@1": 0.8466,
+      "P@5": 0.81658,
+      "P@10": 0.80038
+    }
+  ],
+  "clustering": [
+    {
+      "features": "DINOv2",
+      "NMI": 0.8677904243791469,
+      "ARI": 0.8470426810313523,
+      "Purity": 0.9284
+    },
+    {
+      "features": "ResNet-18 (ImageNet)",
+      "NMI": 0.5477512663924338,
+      "ARI": 0.43866006543652386,
+      "Purity": 0.6412
+    }
+  ]
+}

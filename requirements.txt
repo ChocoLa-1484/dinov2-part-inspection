@@ -1,0 +1,13 @@
+# Python 3.11 + NVIDIA GPU (CPU also works, just slower)
+# Install PyTorch first (CUDA 12.6 build):
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu126
+transformers>=4.45      # DINOv2 from Hugging Face (facebook/dinov2-small)
+faiss-cpu>=1.8          # vector index (falls back to NumPy if missing)
+scikit-learn>=1.4       # K-means, t-SNE, logistic regression, metrics
+umap-learn>=0.5.6       # optional UMAP projection
+streamlit>=1.40         # web UI (written against 1.68)
+plotly>=5.20
+pandas<3
+matplotlib
+pillow
+tqdm
